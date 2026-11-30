@@ -8,7 +8,7 @@ Publishers attach typed routing tags; subscribers declare a
 containment filter; the broker assigns global sequence
 numbers. A git-backed broker variant persists the log.
 
-This repository is a generated export (version v0.49.1).
+This repository is a generated export (version v0.50.0).
 
 ## Run the demo
 
@@ -30,14 +30,23 @@ node js/examples/eventbus_demo.js
   the generated broker, clients, demos, and tests.
 - `gen/<lang>/` — generated EventBus stubs, brokers, demos,
   and tests for the other fourteen languages; drop them into
-  the matching runtime tree of the main repo.
+  the matching runtime tree of the main repo. Two of them are
+  runnable in place (below).
 
 ## Tests
 
 ```sh
 docker build -f docker/eventbus-ci.Dockerfile -t eventbus-ci .
-docker run --rm eventbus-ci
+docker run --rm eventbus-ci            # Python + JavaScript suites and demos
+docker build -f docker/eventbus-rust-ci.Dockerfile -t eventbus-rust-ci .
+docker run --rm eventbus-rust-ci      # gen/rust cargo test + demo (vs published grpc-dc)
+docker build -f docker/eventbus-java-ci.Dockerfile -t eventbus-java-ci .
+docker run --rm eventbus-java-ci      # gen/java compile + tests.TestEventBus (vs published jar)
 ```
+
+The remaining `gen/<lang>/` languages run their EventBus
+suites in the main grpc-over-datachannels repo, where their
+full runtime trees live.
 
 GitHub Actions runs the same image on every push. Background:
 [A generated event bus](https://c100k.blogspot.com/2026/10/a-generated-event-bus-publishsubscribe.html).

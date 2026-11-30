@@ -14,3 +14,19 @@ jobs:
         run: docker run --rm eventbus-ci
       - name: Build and run demo image
         run: docker build -f docker/eventbus-demo.Dockerfile -t eventbus-demo . && docker run --rm eventbus-demo
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Rust CI image
+        run: docker build -f docker/eventbus-rust-ci.Dockerfile -t eventbus-rust-ci .
+      - name: Run Rust suite + demo (gen/rust)
+        run: docker run --rm eventbus-rust-ci
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Java CI image
+        run: docker build -f docker/eventbus-java-ci.Dockerfile -t eventbus-java-ci .
+      - name: Run Java suite (gen/java)
+        run: docker run --rm eventbus-java-ci
