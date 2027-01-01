@@ -26,7 +26,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: browser-grpc/grpc-over-datachannels
+          ref: v0.60.0
+          path: runtime
+          sparse-checkout: java
+      - run: cmp RELEASE.json runtime/RELEASE.json
       - name: Build Java CI image
         run: docker build -f docker/eventbus-java-ci.Dockerfile -t eventbus-java-ci .
       - name: Run Java suite (gen/java)
-        run: docker run --rm eventbus-java-ci
+        run: docker run --rm -v "$PWD/runtime/java:/runtime:ro" eventbus-java-ci
